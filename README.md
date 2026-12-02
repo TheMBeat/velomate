@@ -15,6 +15,10 @@ Inspired by [TeslaMate](https://github.com/teslamate-org/teslamate). Works with 
 
 ## Features
 
+### Grafana Pocket ID login
+
+The Grafana dashboard is available at `https://grafana.auclair.info` through the existing Nginx Proxy Manager LAN access list. The Pocket ID client `grafana-velomate` uses `/login/generic_oauth` and is limited to the `calibre-admins` group. Put its client secret only in the ignored `.env` file as `GRAFANA_OIDC_CLIENT_SECRET`; set `GRAFANA_ROOT_URL` to the public HTTPS URL. The existing Grafana admin (ID 1) is linked to Pocket ID user `marcel`; local password login remains available. On 2026-12-02 both OIDC and local login returned the same admin ID, and the database still contained one user. Back up the Grafana SQLite database before changing the OAuth mapping.
+
 ### Data Ingestion
 - Polls Strava every 10 minutes for new cycling rides
 - **NEW (MVP):** Import local `.fit` files via built-in web UI or REST API (no Strava credentials required)
